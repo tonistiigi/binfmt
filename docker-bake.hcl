@@ -5,7 +5,7 @@ variable "QEMU_REPO" {
   default = "https://github.com/qemu/qemu"
 }
 variable "QEMU_VERSION" {
-  default = "v11.0.2"
+  default = "v11.1.4"
 }
 variable "QEMU_PATCHES" {
   default = "cpu-max-arm"
@@ -68,7 +68,7 @@ target "buildkit" {
   inherits = ["mainline"]
   args = {
     BINARY_PREFIX = "buildkit-"
-    QEMU_PATCHES = "${QEMU_PATCHES},buildkit-direct-execve-v11.0"
+    QEMU_PATCHES = "${QEMU_PATCHES},buildkit-direct-execve-v11.1"
     QEMU_PRESERVE_ARGV0 = ""
   }
   cache-from = ["${REPO_SLUG}:buildkit-master"]
