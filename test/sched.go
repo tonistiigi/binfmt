@@ -8,7 +8,7 @@ import (
 )
 
 // #include <linux/sched.h>
-// #include <linux/sched/types.h>
+// #include <sched.h>
 // typedef struct sched_param sched_param;
 import "C"
 

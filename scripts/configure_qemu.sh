@@ -52,6 +52,15 @@ if [ -z "$QEMU_TARGETS" ]; then
   esac
 fi
 
+extra_cflags=
+if [ "$arch" = "riscv64" ]; then
+  # Clang 23.1.6 passes QEMU's -fzero-call-used-regs=used-gpr probe but
+  # crashes compiling target/arm/helper.c for riscv64. Use all-gpr to
+  # avoid the crash while keeping register clearing enabled.
+  # https://github.com/qemu/qemu/blob/v11.1.4/meson.build#L706-L710
+  extra_cflags=-fzero-call-used-regs=all-gpr
+fi
+
 set -x
 ./configure \
   --prefix=/usr \
@@ -85,5 +94,6 @@ set -x
   --cross-prefix=$(xx-info)- \
   --host-cc=$(TARGETPLATFORM= TARGETPAIR= xx-clang --print-target-triple)-clang \
   --cc=$(xx-clang --print-target-triple)-clang \
+  --extra-cflags="$extra_cflags" \
   --extra-ldflags=-latomic \
   --target-list="$QEMU_TARGETS"
