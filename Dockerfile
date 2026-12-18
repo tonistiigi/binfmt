@@ -58,7 +58,7 @@ RUN <<eof
   cd qemu
   # https://github.com/qemu/qemu/blob/ed734377ab3f3f3cc15d7aa301a87ab6370f2eed/scripts/make-release#L56-L57
   git submodule update --init --single-branch
-  meson subprojects download keycodemapdb berkeley-testfloat-3 berkeley-softfloat-3 dtc slirp
+  meson subprojects download keycodemapdb berkeley-testfloat-3 berkeley-softfloat-3 dtc
 eof
 
 FROM --platform=$BUILDPLATFORM alpine:${ALPINE_VERSION} AS base

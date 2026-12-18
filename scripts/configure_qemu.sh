@@ -90,7 +90,6 @@ set -x
   --disable-vte \
   --disable-werror \
   --disable-debug-info \
-  --disable-glusterfs \
   --cross-prefix=$(xx-info)- \
   --host-cc=$(TARGETPLATFORM= TARGETPAIR= xx-clang --print-target-triple)-clang \
   --cc=$(xx-clang --print-target-triple)-clang \
