@@ -27,11 +27,18 @@ linters:
       rules:
         main:
           deny:
+            - pkg: "github.com/containerd/containerd/platforms"
+              desc: Use github.com/containerd/platforms instead.
             - pkg: "io/ioutil"
               desc: The io/ioutil package has been deprecated.
     forbidigo:
       forbid:
         - pattern: ^fmt\.Errorf(# use errors\.Errorf instead)?$
+        - pattern: ^platforms\.DefaultString(# use platforms\.Format(platforms\.DefaultSpec()) instead\.)?$
+    govet:
+      enable:
+        - nilness
+        - unusedwrite
     testifylint:
       disable:
         - empty

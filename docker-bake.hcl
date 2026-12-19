@@ -129,13 +129,29 @@ target "archive-all" {
 }
 
 group "validate" {
-  targets = ["lint", "validate-vendor"]
+  targets = ["lint", "lint-gopls", "validate-golangci", "validate-vendor"]
 }
 
 target "lint" {
   inherits = ["_common"]
   dockerfile = "./hack/dockerfiles/lint.Dockerfile"
   output = ["type=cacheonly"]
+}
+
+target "lint-gopls" {
+  inherits = ["lint"]
+  target = "gopls-analyze"
+}
+
+target "gopls-fix" {
+  inherits = ["lint"]
+  target = "gopls-fix"
+  output = ["."]
+}
+
+target "validate-golangci" {
+  inherits = ["lint"]
+  target = "validate-golangci"
 }
 
 target "validate-vendor" {

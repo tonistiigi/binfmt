@@ -95,8 +95,11 @@ binfmt/9a44d27 qemu/v6.0.0 go/1.15.11
 ## Development commands
 
 ```bash
-# validate linter
-./hack/lint
+# run linters and validate the golangci-lint configuration
+docker buildx bake lint lint-gopls validate-golangci
+
+# apply suggested gopls fixes
+docker buildx bake gopls-fix
 
 # validate vendored files
 ./hack/validate-vendor

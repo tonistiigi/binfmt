@@ -1,6 +1,6 @@
 module github.com/tonistiigi/binfmt
 
-go 1.25.5
+go 1.26.0
 
 require (
 	github.com/containerd/platforms v1.0.0-rc.2

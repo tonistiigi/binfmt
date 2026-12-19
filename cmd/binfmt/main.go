@@ -157,7 +157,7 @@ func parseArch(in string) (out []string) {
 	if in == "" {
 		return
 	}
-	for _, v := range strings.Split(in, ",") {
+	for v := range strings.SplitSeq(in, ",") {
 		p, err := platforms.Parse(v)
 		if err != nil {
 			out = append(out, v)
@@ -172,7 +172,7 @@ func parseUninstall(in string) (out []string) {
 	if in == "" {
 		return
 	}
-	for _, v := range strings.Split(in, ",") {
+	for v := range strings.SplitSeq(in, ",") {
 		if p, err := platforms.Parse(v); err == nil {
 			if c, ok := configs[p.Architecture]; ok {
 				v = strings.TrimPrefix(c.binary, "qemu-")
