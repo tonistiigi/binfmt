@@ -116,6 +116,7 @@ jobs:
       contents: read # to checkout the repo
       id-token: write # for signing attestation(s) with GitHub OIDC Token
     with:
+      job-name-prefix: image
       distribute: ${{ github.event_name == 'pull_request' }}
       setup-qemu: true
       target: ${{ inputs.target }}-all
@@ -156,6 +157,7 @@ jobs:
       contents: read # to checkout the repo
       id-token: write # for signing attestation(s) with GitHub OIDC Token
     with:
+      job-name-prefix: qemu-archive
       setup-qemu: true
       artifact-name: qemu-archive
       artifact-upload: true
@@ -213,6 +215,7 @@ jobs:
       contents: read # to checkout the repo
       id-token: write # for signing attestation(s) with GitHub OIDC Token
     with:
+      job-name-prefix: binfmt-archive
       setup-qemu: true
       artifact-name: binfmt-archive
       artifact-upload: true
