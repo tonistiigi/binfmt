@@ -1,4 +1,5 @@
 name: release
+run-name: release ${{ inputs.qemu_version }} / ${{ inputs.target }} (${{ inputs.dry-run && 'dry run' || 'publish' }})
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
